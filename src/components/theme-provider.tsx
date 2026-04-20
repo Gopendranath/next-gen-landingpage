@@ -93,14 +93,6 @@ export function ThemeProvider({
     return defaultTheme
   })
 
-  const setTheme = React.useCallback(
-    (nextTheme: Theme) => {
-      localStorage.setItem(storageKey, nextTheme)
-      setThemeState(nextTheme)
-    },
-    [storageKey]
-  )
-
   const applyTheme = React.useCallback(
     (nextTheme: Theme) => {
       const root = document.documentElement
@@ -118,6 +110,15 @@ export function ThemeProvider({
       }
     },
     [disableTransitionOnChange]
+  )
+
+  const setTheme = React.useCallback(
+    (nextTheme: Theme) => {
+      localStorage.setItem(storageKey, nextTheme)
+      setThemeState(nextTheme)
+      applyTheme(nextTheme)
+    },
+    [storageKey, applyTheme]
   )
 
   React.useEffect(() => {

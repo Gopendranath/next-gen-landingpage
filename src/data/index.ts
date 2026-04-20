@@ -1,0 +1,7 @@
+export { brands } from "./brands"
+export { integrations, positions, CX, CY, R } from "./integrations"
+export { testimonials } from "./testimonials"
+export { reviews, type Review } from "./reviews"
+export { moreFeatures, type Feature } from "./features"
+export { footerColumns } from "./footer"
+export { navLinks } from "./nav"
